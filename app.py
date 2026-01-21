@@ -12,7 +12,7 @@ from src.components.llm_chain import LLMChainManager
 from src.utils.config import validate_settings, get_settings, UPLOADS_DIR
 
 st.set_page_config(
-    page_title="📄 RAG PDF Chat",
+    page_title="RAG PDF Chat",
     page_icon="📄",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -122,7 +122,7 @@ def display_sidebar():
 
 
 def process_document(uploaded_file):
-    with st.spinner("📝 Processing document..."):
+    with st.spinner("Processing document..."):
         with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as tmp_file:
             tmp_file.write(uploaded_file.getvalue())
             tmp_path = tmp_file.name
@@ -133,15 +133,15 @@ def process_document(uploaded_file):
             llm_chain = LLMChainManager()
             
             with st.status("Processing...", expanded=True) as status:
-                st.write("📄 Loading PDF...")
+                st.write("Loading PDF...")
                 chunks = processor.process_pdf(tmp_path)
                 
-                st.write(f"✂️ Created {len(chunks)} chunks...")
+                st.write(f"Created {len(chunks)} chunks...")
                 
                 st.write("🧮 Generating embeddings...")
                 retriever.create_vectorstore(chunks)
                 
-                st.write("✅ Vector store ready!")
+                st.write("Vector store ready!")
                 status.update(label="Processing complete!", state="complete")
             
             st.session_state.retriever = retriever
@@ -197,7 +197,7 @@ def chat_interface():
             st.markdown(prompt)
         
         with st.chat_message("assistant"):
-            with st.spinner("🤔 Thinking..."):
+            with st.spinner("Thinking..."):
                 try:
                     docs_with_scores = st.session_state.retriever.similarity_search_with_scores(prompt)
                     
