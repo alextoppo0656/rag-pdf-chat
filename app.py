@@ -229,10 +229,6 @@ def main():
         chat_interface()
     
     st.divider()
-    st.markdown(
-        "<center>Built with ❤️ using LangChain, FAISS, Groq, and Streamlit | 100% FREE</center>",
-        unsafe_allow_html=True
-    )
 
 
 if __name__ == "__main__":
